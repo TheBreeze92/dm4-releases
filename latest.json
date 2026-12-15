@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "notes": "Unlock with the licence key from your email.",
+  "version": "0.3.1",
+  "notes": "Updates now install themselves. This once, run the install line from the download page.",
   "message": "",
   "minVersion": "0.3.0"
 }
