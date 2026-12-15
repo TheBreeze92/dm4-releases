@@ -1,0 +1,30 @@
+#!/bin/bash
+# DM4 installer: curl -fsSL https://raw.githubusercontent.com/TheBreeze92/dm4-releases/main/install.sh | bash
+# Downloads the latest DM4, puts it in Applications and opens it.
+# A file fetched by curl never gets macOS's "downloaded from the internet" flag, so there's no warning to click through.
+set -euo pipefail
+
+DEST="${DM4_DEST:-/Applications}"
+URL="https://github.com/TheBreeze92/dm4-releases/releases/latest/download/DM4.dmg"
+
+if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
+  echo "DM4 needs a Mac with Apple silicon (M1 or newer)."; exit 1
+fi
+[ -w "$DEST" ] || DEST="$HOME/Applications"
+mkdir -p "$DEST"
+
+TMP="$(mktemp -d)"; MNT="$TMP/mnt"
+cleanup() { hdiutil detach -quiet "$MNT" 2>/dev/null || true; rm -rf "$TMP"; }
+trap cleanup EXIT
+
+echo "Downloading DM4..."
+curl -fL --progress-bar -o "$TMP/DM4.dmg" "$URL"
+
+osascript -e 'tell application "DM4" to quit' >/dev/null 2>&1 || true
+hdiutil attach -quiet -nobrowse -readonly -mountpoint "$MNT" "$TMP/DM4.dmg"
+rm -rf "$DEST/DM4.app"
+ditto "$MNT/DM4.app" "$DEST/DM4.app"
+xattr -dr com.apple.quarantine "$DEST/DM4.app" 2>/dev/null || true
+
+echo "DM4 is in $DEST. Opening it now."
+[ -n "${DM4_NO_OPEN:-}" ] || open "$DEST/DM4.app"
