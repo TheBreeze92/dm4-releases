@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "notes": "First beta: split a song into 4 Atoms, loop it, drag it out.",
+  "version": "0.3.0",
+  "notes": "Unlock with the licence key from your email.",
   "message": "",
-  "minVersion": ""
+  "minVersion": "0.3.0"
 }
