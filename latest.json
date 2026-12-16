@@ -1,6 +1,6 @@
 {
-  "version": "0.3.2",
-  "notes": "Auto Loop now shows all four Atoms' waves stacked, each in its own colour.",
+  "version": "0.3.3",
+  "notes": "DM4 now runs on older Macs too: macOS 11 Big Sur and later.",
   "message": "",
   "minVersion": "0.3.0"
 }
