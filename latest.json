@@ -1,6 +1,6 @@
 {
-  "version": "0.3.1",
-  "notes": "Updates now install themselves. This once, run the install line from the download page.",
+  "version": "0.3.2",
+  "notes": "Auto Loop now shows all four Atoms' waves stacked, each in its own colour.",
   "message": "",
   "minVersion": "0.3.0"
 }
