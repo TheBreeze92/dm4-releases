@@ -1,6 +1,6 @@
 {
-  "version": "0.3.3",
-  "notes": "DM4 now runs on older Macs too: macOS 11 Big Sur and later.",
+  "version": "0.3.4",
+  "notes": "DM4 now runs cool and quiet: it uses a fraction of the power while it sits open.",
   "message": "",
   "minVersion": "0.3.0"
 }
