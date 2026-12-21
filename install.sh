@@ -6,14 +6,19 @@
 set -euo pipefail
 
 DEST="${DM4_DEST:-/Applications}"
-URL="https://github.com/TheBreeze92/dm4-releases/releases/latest/download/DM4.dmg"
+# Apple silicon gets DM4.dmg; Intel Macs (macOS 10.15 Catalina or later) get DM4-intel.dmg
+DMG="DM4.dmg"; [ "$(uname -m)" = "x86_64" ] && DMG="DM4-intel.dmg"
+URL="https://github.com/TheBreeze92/dm4-releases/releases/latest/download/$DMG"
 KEY="${1:-}"
 if [ -n "$KEY" ] && ! [[ "$KEY" =~ ^DM4-[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$ ]]; then
   echo "That key doesn't look right. Copy the whole line from your welcome page again."; exit 1
 fi
 
-if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
-  echo "DM4 needs a Mac with Apple silicon (M1 or newer)."; exit 1
+if [ "$(uname -s)" != "Darwin" ]; then
+  echo "This installer is for Macs."; exit 1
+fi
+if [ "$(sw_vers -productVersion | awk -F. '{ printf "%d%03d", $1, $2 }')" -lt 10015 ]; then
+  echo "DM4 needs macOS 10.15 Catalina or later."; exit 1
 fi
 [ -w "$DEST" ] || DEST="$HOME/Applications"
 mkdir -p "$DEST"
